@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U.S. Affrico - Divise </title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #0c3473;
+            margin-bottom: 5px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 100%;
+            gap: 30px;
+        }
+
+        .preview-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #eef2f7;
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 550px;
+            justify-content: flex-start;
+        }
+
+        .logo-club {
+            width: 80px;
+            margin-bottom: 10px;
+        }
+
+        .controls-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #0c3473;
+            background: white;
+            color: #0c3473;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .role-btn.active {
+            background: #0c3473;
+            color: white;
+        }
+
+        .selector-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .carousel {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .carousel-btn {
+            background: #0c3473;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .carousel-value {
+            flex: 1;
+            text-align: center;
+            background: #f0f0f0;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            text-transform: capitalize;
+        }
+
+        @media (max-width: 600px) {
+            .container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>U.S. Affrico Divise</h1>
+    <p style="color: #666; margin-top: 0;">Configura la divisa da proporre</p>
+
+    <div class="container">
+        <div class="preview-section">
+            <img class="logo-club" src="immagini/logo-affrico.png" alt="Logo Società">
+            
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0px; margin-top: 15px; background: white; padding: 25px; border-radius: 8px; border: 1px dashed #ccc; width: 340px;">
+                <img id="layer-shirt" src="" alt="Maglia" style="width: 280px; height: auto; object-fit: contain; display: block; margin: 0 auto;">
+                <img id="layer-shorts" src="" alt="Pantaloncini" style="width: 210px; height: auto; object-fit: contain; display: block; margin: -25px auto 0 auto;">
+                <img id="layer-socks" src="" alt="Calzini" style="width: 150px; height: auto; object-fit: contain; display: block; margin: 5px auto 0 auto;">
+            </div>
+        </div>
+
+        <div class="controls-section">
+            <div class="role-selector">
+                <button id="btn-giocatore" class="role-btn active" onclick="setRuolo('giocatore')">Giocatori</button>
+                <button id="btn-portiere" class="role-btn" onclick="setRuolo('portiere')">Portiere</button>
+            </div>
+
+            <div class="selector-group">
+                <label>Maglia</label>
+                <div class="carousel">
+                    <button class="carousel-btn" onclick="changeOption('shirt', -1)">&lt;</button>
+                    <div id="val-shirt" class="carousel-value">-</div>
+                    <button class="carousel-btn" onclick="changeOption('shirt', 1)">&gt;</button>
+                </div>
+            </div>
+
+            <div class="selector-group">
+                <label>Pantaloncini</label>
+                <div class="carousel">
+                    <button class="carousel-btn" onclick="changeOption('shorts', -1)">&lt;</button>
+                    <div id="val-shorts" class="carousel-value">-</div>
+                    <button class="carousel-btn" onclick="changeOption('shorts', 1)">&gt;</button>
+                </div>
+            </div>
+
+            <div class="selector-group">
+                <label>Calzini</label>
+                <div class="carousel">
+                    <button class="carousel-btn" onclick="changeOption('socks', -1)">&lt;</button>
+                    <div id="val-socks" class="carousel-value">-</div>
+                    <button class="carousel-btn" onclick="changeOption('socks', 1)">&gt;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const opzioni = {
+            giocatore: {
+                shirt: [{ nome: 'Nero', file: 'immagini/m-nera.png' }],
+                shorts: [{ nome: 'Nero', file: 'immagini/m-pant-nero.png' }],
+                socks: [{ nome: 'Rosa', file: 'immagini/calze-rosa.png' }]
+            },
+            portiere: {
+                shirt: [{ nome: 'Rosa', file: 'immagini/p-rosa.png' }],
+                shorts: [{ nome: 'Rosa', file: 'immagini/p-pant-rosa.png' }],
+                socks: [{ nome: 'Nero', file: 'immagini/calze-nere.png' }]
+            }
+        };
+
+        let ruoloCorrente = 'giocatore';
+        let indici = { shirt: 0, shorts: 0, socks: 0 };
+
+        function aggiornaGrafica() {
+            const elementi = ['shirt', 'shorts', 'socks'];
+            
+            elementi.forEach(tipo => {
+                const datiAttuali = opzioni[ruoloCorrente][tipo][indici[tipo]];
+                document.getElementById(`val-${tipo}`).innerText = datiAttuali.nome;
+                document.getElementById(`layer-${tipo}`).src = datiAttuali.file;
+            });
+        }
+
+        function changeOption(tipo, direzione) {
+            const listaOpzioni = opzioni[ruoloCorrente][tipo];
+            indici[tipo] = (indici[tipo] + direzione + listaOpzioni.length) % listaOpzioni.length;
+            aggiornaGrafica();
+        }
+
+        function setRuolo(ruolo) {
+            ruoloCorrente = ruolo;
+            indici = { shirt: 0, shorts: 0, socks: 0 };
+            document.getElementById('btn-giocatore').classList.toggle('active', ruolo === 'giocatore');
+            document.getElementById('btn-portiere').classList.toggle('active', ruolo === 'portiere');
+            aggiornaGrafica();
+        }
+
+        aggiornaGrafica();
+    </script>
+</body>
+</html>
